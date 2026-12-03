@@ -78,8 +78,8 @@ export function Reveal({
   )
 }
 
-// A coloured initial, standing in for a member's avatar
-const AVATAR_COLOURS = [
+// A colored initial, standing in for a member's avatar
+const AVATAR_COLORS = [
   "bg-red-200 text-red-900",
   "bg-green-200 text-green-900",
   "bg-amber-200 text-amber-900",
@@ -92,7 +92,7 @@ export function DemoAvatar({ name, index, className }: { name: string; index: nu
     <span
       className={cn(
         "flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full text-xs font-semibold",
-        AVATAR_COLOURS[index % AVATAR_COLOURS.length],
+        AVATAR_COLORS[index % AVATAR_COLORS.length],
         className,
       )}
     >

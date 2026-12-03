@@ -223,7 +223,7 @@ export default function ItemForm({
           onChange={(e) => setNote(e.target.value)}
           maxLength={ITEM_NOTE_MAX}
           rows={3}
-          placeholder="Size M, any colour but green…"
+          placeholder="Size M, any color but green…"
         />
         {note.length > ITEM_NOTE_MAX - 50 && (
           <p className="text-xs text-gray-500">

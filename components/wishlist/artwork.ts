@@ -124,7 +124,7 @@ export const ARTWORKS: Artwork[] = [
   },
   {
     name: "jewellery",
-    label: "Jewellery",
+    label: "Jewelry",
     keywords: ["ring", "rings", "necklace", "bracelet", "earrings", "earring", "jewellery", "jewelry", "pendant", "watch", "chain", "gold", "silver", "diamond"],
     svg: `
       <circle cx="32" cy="41" r="14" fill="none" stroke-width="8"/>

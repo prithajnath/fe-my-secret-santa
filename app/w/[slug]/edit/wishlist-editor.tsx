@@ -519,8 +519,8 @@ function SantaGroupsPicker({
             const info = byId.get(group.id)
             return (
               <li key={group.id}>
-                {/* Same faces and colour as the group's badge on My wishlists. The pill itself is the
-                    toggle: it fills with the group's colour when shared */}
+                {/* Same faces and color as the group's badge on My wishlists. The pill itself is the
+                    toggle: it fills with the group's color when shared */}
                 <button
                   type="button"
                   aria-pressed={!!entry}

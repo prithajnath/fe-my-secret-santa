@@ -4,7 +4,7 @@ import { useState } from "react"
 import { Gift, Users } from "lucide-react"
 import { cn } from "@/lib/utils"
 
-// Each group keeps one accent colour wherever it appears (wishlist cards, the editor's checklist),
+// Each group keeps one accent color wherever it appears (wishlist cards, the editor's checklist),
 // so groups are easy to tell apart
 const ACCENTS = [
   "bg-red-100 text-red-800 border-red-200",

@@ -60,7 +60,7 @@ function LandingPage() {
         <FeatureSection
           eyebrow="WISHLISTS"
           title="Tell your Santa exactly what you'd love."
-          body="Paste links from any shop, add a size or colour, and share it all with one link. Your Secret Santa sees each gift checked against your group's budget."
+          body="Paste links from any shop, add a size or color, and share it all with one link. Your Secret Santa sees each gift checked against your group's budget."
           demo={<WishlistDemo />}
           action={
             <div className="space-y-3">
@@ -92,7 +92,7 @@ function LandingPage() {
             Everything else, when you&apos;re ready.
           </h3>
           <p className="text-base text-gray-700">
-            With a free account you can organise the whole Secret Santa, from the first invite to the draw.
+            With a free account you can organize the whole Secret Santa, from the first invite to the draw.
           </p>
         </div>
 
@@ -107,7 +107,7 @@ function LandingPage() {
         <FeatureSection
           eyebrow="ANONYMOUS MESSAGES"
           title="Ask questions without giving yourself away."
-          body="Chat with the person you're buying for to find out their size or favourite colour. They won't know it's you until the reveal."
+          body="Chat with the person you're buying for to find out their size or favorite color. They won't know it's you until the reveal."
           demo={<MessagesDemo />}
         />
 

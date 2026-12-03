@@ -16,7 +16,7 @@ const ITEMS = [
     site: "etsy.com",
     title: "Hand-thrown ceramic mug",
     price: "$32",
-    note: "Any colour but white",
+    note: "Any color but white",
     fit: "within",
   },
   {
@@ -44,7 +44,7 @@ export default function WishlistDemo() {
             <Gift className="h-3.5 w-3.5" />
             Maya&apos;s wishlist
           </p>
-          <p className="font-serif text-lg leading-tight">Cosy winter picks</p>
+          <p className="font-serif text-lg leading-tight">Cozy winter picks</p>
         </div>
         <span className="rounded-full border border-black/10 px-2 py-0.5 text-xs text-gray-600">Budget $50</span>
       </div>

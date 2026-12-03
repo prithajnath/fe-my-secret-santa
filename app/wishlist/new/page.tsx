@@ -43,7 +43,7 @@ export default async function NewWishlistPage() {
         </li>
         <li className="flex gap-2">
           <Gift className="h-4 w-4 mt-0.5 flex-shrink-0 text-red-700" />
-          Add sizes, colours, or &ldquo;any of these&rdquo;
+          Add sizes, colors, or &ldquo;any of these&rdquo;
         </li>
         <li className="flex gap-2">
           <Share2 className="h-4 w-4 mt-0.5 flex-shrink-0 text-red-700" />
