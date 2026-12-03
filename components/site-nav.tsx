@@ -6,7 +6,7 @@ import Image from "next/image"
 import { usePathname } from "next/navigation"
 import * as DropdownMenu from "@radix-ui/react-dropdown-menu"
 import { useTheme } from "next-themes"
-import { ChevronDown, Home, LogOut, MessageCircle, Moon, Settings, Sun, User, Users } from "lucide-react"
+import { ChevronDown, Gift, Home, LogOut, MessageCircle, Moon, Settings, Sun, User, Users } from "lucide-react"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
 import { signOut } from "@/lib/api"
@@ -21,6 +21,7 @@ const MENU_LINKS = [
   { href: "/", label: "Home", icon: Home },
   { href: "/groups", label: "Groups", icon: Users },
   { href: "/messages", label: "Messages", icon: MessageCircle },
+  { href: "/wishlists", label: "Wishlists", icon: Gift },
   { href: "/profile", label: "Profile", icon: User },
   { href: "/settings", label: "Settings", icon: Settings },
 ]

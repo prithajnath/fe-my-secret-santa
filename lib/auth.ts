@@ -19,7 +19,13 @@ const API_BASE = process.env.API_BASE_URL || "https://localhost:9100"
 export const AUTH_MARKER_PARAM = "auth"
 
 // Pages that work logged out: a bad session there just renders as logged out, never redirects
-const PUBLIC_PATHS = ["/", "/login", "/register", "/forgot-password"]
+const PUBLIC_PATHS = ["/", "/login", "/register", "/forgot-password", "/wishlist/new", "/wishlists"]
+// Wishlist pages work without an account (/w/{slug}, its edit page)
+const PUBLIC_PATH_PREFIXES = ["/w/"]
+
+function isPublicPath(pathname: string): boolean {
+  return PUBLIC_PATHS.includes(pathname) || PUBLIC_PATH_PREFIXES.some((prefix) => pathname.startsWith(prefix))
+}
 
 // Server-side auth utilities
 export async function getServerToken(): Promise<string | null> {
@@ -104,7 +110,7 @@ export const getUser = cache(async (): Promise<UserProfile | null> => {
   // well as the cookie means we stop even if the browser didn't apply our cookie changes.
   const path = (await headers()).get("x-pathname") ?? "/"
   const url = new URL(path, "http://localhost")
-  if (PUBLIC_PATHS.includes(url.pathname)) return null
+  if (isPublicPath(url.pathname)) return null
   const authMarker = url.searchParams.get(AUTH_MARKER_PARAM)
   if (authMarker === "expired") return null
 

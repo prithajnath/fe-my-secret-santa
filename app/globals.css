@@ -371,3 +371,12 @@ body::before {
   --color-stone-900: oklch(21.6% 0.006 56.043);
   --color-stone-950: oklch(14.7% 0.004 49.25);
 }
+
+/* Tile behind the built-in gift illustrations (components/wishlist/artwork.ts). Light in both
+ * themes, like the white behind product photos: the drawings' dark outlines need it. */
+:root {
+  --art-tile: #f7ebe3;
+}
+.dark {
+  --art-tile: #e3d5ca;
+}
