@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
-import { ChevronRight, Lock, MessageCircle, Users } from "lucide-react"
+import { ChevronRight, ListChecks, Lock, MessageCircle, Users } from "lucide-react"
 import Link from "next/link"
 import Image from "next/image"
 import { getUser } from "@/lib/auth"
@@ -85,6 +85,28 @@ function LandingPage() {
             <p className="text-sm md:text-base text-gray-700 leading-relaxed">
               Admins can manage members, set budgets, and ensure everyone participates.
             </p>
+          </Card>
+        </section>
+
+        <section>
+          <Card className="p-6 md:p-8 bg-white/50 border border-black/5 flex-col md:flex-row md:items-center gap-6 md:gap-10">
+            <ListChecks className="h-8 w-8 flex-shrink-0" />
+            <div className="flex-1 space-y-2">
+              <h3 className="font-serif text-xl md:text-2xl">Wishlists</h3>
+              <p className="text-sm md:text-base text-gray-700 leading-relaxed max-w-2xl">
+                Paste links to the gifts you&apos;d love, add a note about sizes or colours, and share it all with one
+                link. No account needed.
+              </p>
+            </div>
+            <Link href="/wishlist/new" className="flex-shrink-0">
+              <Button
+                variant="outline"
+                className="w-full md:w-auto rounded-full text-base px-6 py-3 h-auto border-2 border-black hover:bg-gray-100 transition-colors duration-300 group bg-transparent"
+              >
+                Make a wishlist
+                <ChevronRight className="ml-2 h-4 w-4 group-hover:translate-x-0.5 transition-transform duration-300" />
+              </Button>
+            </Link>
           </Card>
         </section>
       </div>
