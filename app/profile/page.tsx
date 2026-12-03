@@ -3,7 +3,7 @@ import { redirect } from "next/navigation"
 import { Card } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
-import { Edit, Gift, MapPin, Lightbulb, CheckCircle2 } from "lucide-react"
+import { Edit, Gift, MapPin, Lightbulb, CheckCircle2, ListChecks } from "lucide-react"
 import Link from "next/link"
 import { LogoutButton } from "./logout-button"
 
@@ -105,6 +105,20 @@ export default async function ProfilePage() {
               <div>
                 <h3 className="font-serif text-xl mb-1">Edit Profile</h3>
                 <p className="text-gray-600 text-sm">Update your name, gift hints, and shipping address</p>
+              </div>
+            </div>
+          </Card>
+        </Link>
+
+        <Link href="/wishlists">
+          <Card className="p-6 bg-white/50 border border-black/5 hover:bg-white/80 transition-colors cursor-pointer h-full">
+            <div className="flex items-start gap-4">
+              <div className="p-3 bg-red-100 rounded-lg">
+                <ListChecks className="h-6 w-6 text-red-700" />
+              </div>
+              <div>
+                <h3 className="font-serif text-xl mb-1">My Wishlists</h3>
+                <p className="text-gray-600 text-sm">Paste links to gifts you&apos;d love and share them with your Santa</p>
               </div>
             </div>
           </Card>

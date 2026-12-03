@@ -214,6 +214,8 @@ export interface SanteeRelationship {
   group_id: number
   group_name: string
   budget?: Budget | null
+  // Lists this santee shared with their santa in this group (absent on older backends)
+  wishlists?: Wishlist[]
   santee: {
     username: string
     first_name: string
@@ -251,3 +253,106 @@ export interface InviteAcceptResponse {
   group_id: number
   is_admin: boolean
 }
+
+// ==================== Wishlist Types ====================
+// Separately from this, an account's list can be shown to the owner's Secret Santa in chosen
+// groups (santa_groups), even when it's private
+export type WishlistVisibility = "private" | "link"
+
+// A group the owner shows the list to their Secret Santa in. drawn=false: names aren't drawn yet,
+// so nobody sees it until they are. Never says who the santa is.
+export interface WishlistSantaGroup {
+  group_id: number
+  group_name: string
+  drawn: boolean
+}
+
+// On lists shared with you as someone's santa: the groups you're their santa in
+export interface WishlistSharedGroup {
+  group_id: number
+  group_name: string
+  budget?: Budget | null
+}
+export type UnfurlStatus = "ok" | "partial" | "blocked"
+
+export interface WishlistItem {
+  id: number
+  url: string
+  // Plain text, not HTML-escaped by the backend
+  title: string
+  note: string | null
+  // Already our signed image-proxy URLs; use directly in <img>
+  image_url: string | null
+  favicon_url: string | null
+  // In the currency's minor unit (whole yen for JPY)
+  price_cents: number | null
+  // Any 3-letter ISO code
+  currency: string | null
+  site_name: string
+  position: number
+  unfurl_status: UnfurlStatus
+  created_at: string
+  updated_at: string
+  // Built-in illustration name (components/wishlist/artwork.ts), shown when there's no image
+  artwork?: string | null
+  // Manage view only: the shop's own image URL, for the edit form
+  source_image_url?: string | null
+}
+
+export interface WishlistOwner {
+  username: string
+  first_name: string
+  avatar_url?: string | null
+}
+
+export interface Wishlist {
+  slug: string
+  title: string
+  visibility: WishlistVisibility
+  // null for anonymous lists
+  owner: WishlistOwner | null
+  item_count: number
+  // Only anonymous lists expire
+  expires_at: string | null
+  created_at: string
+  updated_at: string
+  // Absent on GET /users/me/wishlists
+  items?: WishlistItem[]
+  // Owner views only (manage, /users/me/wishlists)
+  santa_groups?: WishlistSantaGroup[]
+  // Lists shared with the caller as the owner's santa (/users/{username}/wishlists, /santa)
+  groups?: WishlistSharedGroup[]
+}
+
+// GET /wishlists/{slug}/manage and every write response
+export interface ManagedWishlist extends Wishlist {
+  items: WishlistItem[]
+  santa_groups: WishlistSantaGroup[]
+  is_anonymous: boolean
+  // "expired" lists are in their grace period: readable here, claimable, but not writable
+  status: "active" | "expired"
+  claimable_until: string | null
+  max_items: number
+}
+
+export interface CreatedWishlist {
+  slug: string
+  // null when created by a signed-in user
+  edit_token: string | null
+  wishlist: ManagedWishlist
+}
+
+export interface LinkPreview {
+  title: string | null
+  image_url: string | null
+  source_image_url: string | null
+  price_cents: number | null
+  currency: string | null
+  site_name: string | null
+  favicon_url: string | null
+  description: string | null
+  final_url: string | null
+  unfurl_status: UnfurlStatus
+}
+
+export type WishlistReportReason = "spam" | "scam" | "offensive" | "other"

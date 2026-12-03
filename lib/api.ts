@@ -18,6 +18,7 @@ import type {
   AddressSuggestion,
   GroupMap,
   InboxSummary,
+  Wishlist,
 } from "@/types"
 import { apiErrorMessage } from "@/lib/utils"
 import { isExpiringSoon } from "@/lib/jwt"
@@ -276,6 +277,13 @@ export const usersApi = {
 
   async getUser(username: string): Promise<PublicUserProfile> {
     const response = await baseFetch<PublicUserProfile>(`/api/users/${username}`)
+    return response.data
+  },
+
+  // Lists the user shared with their Secret Santa in groups where the caller is that santa
+  // (each with its groups and budgets). 404 for anyone else
+  async getWishlists(username: string): Promise<Wishlist[]> {
+    const response = await baseFetch<Wishlist[]>(`/api/users/${encodeURIComponent(username)}/wishlists`)
     return response.data
   },
 }

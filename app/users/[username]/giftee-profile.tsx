@@ -5,14 +5,16 @@ import Link from "next/link"
 import { Card } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
-import { Gift, MapPin, Lightbulb, Loader2, MessageSquare, Lock } from "lucide-react"
+import { Gift, MapPin, Lightbulb, ListChecks, Loader2, MessageSquare, Lock } from "lucide-react"
 import { santaApi, usersApi } from "@/lib/api"
-import type { PublicUserProfile, SanteeRelationship } from "@/types"
+import ItemCard from "@/components/wishlist/item-card"
+import type { Budget, PublicUserProfile, SanteeRelationship, Wishlist } from "@/types"
 
 // The backend only returns this profile to the user's Secret Santa
 export default function GifteeProfile({ username }: { username: string }) {
   const [profile, setProfile] = useState<PublicUserProfile | null>(null)
   const [pairings, setPairings] = useState<SanteeRelationship[]>([])
+  const [wishlists, setWishlists] = useState<Wishlist[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState("")
 
@@ -25,6 +27,11 @@ export default function GifteeProfile({ username }: { username: string }) {
         ])
         setProfile(profileData)
         setPairings(santaData.santees.filter((s) => s.santee.username === username))
+        // Optional: the profile still shows if wishlists can't be loaded
+        usersApi
+          .getWishlists(username)
+          .then(setWishlists)
+          .catch(() => setWishlists([]))
       } catch (err) {
         setError(err instanceof Error ? err.message : "Failed to load profile")
       } finally {
@@ -114,6 +121,54 @@ export default function GifteeProfile({ username }: { username: string }) {
           </div>
         </div>
       </Card>
+
+      {wishlists.length > 0 && (
+        <section className="space-y-4">
+          <div className="flex items-center gap-2">
+            <ListChecks className="h-5 w-5 text-red-700" />
+            <h3 className="font-serif text-2xl">
+              {wishlists.length === 1 ? `${profile.first_name}'s wishlist` : `${profile.first_name}'s wishlists`}
+            </h3>
+          </div>
+          {wishlists.map((list) => (
+            <Card key={list.slug} className="p-4 md:p-6 bg-white/50 border border-black/5 gap-4">
+              <div className="flex items-baseline justify-between gap-3">
+                <div className="min-w-0">
+                  <h4 className="font-medium text-lg break-words">{list.title}</h4>
+                  {list.groups && list.groups.length > 0 && (
+                    <p className="text-xs text-gray-600">
+                      Shared with you as their Secret Santa in {list.groups.map((g) => g.group_name).join(", ")}
+                    </p>
+                  )}
+                </div>
+                <Link href={`/w/${list.slug}`} className="text-sm text-gray-600 hover:text-black flex-shrink-0">
+                  Open list
+                </Link>
+              </div>
+              {list.items && list.items.length > 0 ? (
+                <ul className="space-y-3">
+                  {list.items.map((item) => (
+                    <li key={item.id}>
+                      <ItemCard item={item} budget={listBudget(list)} />
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="text-sm text-gray-500">Nothing on this list yet.</p>
+              )}
+            </Card>
+          ))}
+        </section>
+      )}
     </div>
   )
+}
+
+// The budget to compare a list's prices with: only when every group it's shared with you in
+// agrees on one
+function listBudget(list: Wishlist): Budget | null {
+  const budgets = (list.groups ?? []).map((g) => g.budget ?? null)
+  const first = budgets[0]
+  if (!first) return null
+  return budgets.every((b) => b && b.amount_cents === first.amount_cents && b.currency === first.currency) ? first : null
 }

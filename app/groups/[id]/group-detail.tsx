@@ -38,6 +38,7 @@ import type {
   SantaRelationship,
   SanteeRelationship,
 } from "@/types"
+import { profilePath } from "@/lib/utils"
 
 const DRAW_POLL_INTERVAL_MS = 3000
 const DRAW_POLL_ATTEMPTS = 20
@@ -405,7 +406,7 @@ export default function GroupDetail({ groupId, currentUserId }: { groupId: numbe
                 </p>
               )}
               <div className="flex gap-2 mt-auto">
-                <Link href={`/users/${santee.santee.username}`} className="flex-1">
+                <Link href={profilePath(santee.santee.username, `/groups/${groupId}`)} className="flex-1">
                   <Button className="w-full gap-2">
                     <Lightbulb className="h-4 w-4" />
                     Hints &amp; address
