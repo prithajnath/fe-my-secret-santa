@@ -4,6 +4,7 @@ import { useEffect, useState } from "react"
 import Link from "next/link"
 import { Users } from "lucide-react"
 import { santaApi } from "@/lib/api"
+import { profilePath } from "@/lib/utils"
 
 interface ConversationHeaderProps {
   channelId: string
@@ -54,7 +55,7 @@ export default function ConversationHeader({ channelId, isGiver }: ConversationH
         {isGiver && santeeUsername && (
           <>
             {" · "}
-            <Link href={`/users/${santeeUsername}`} className="underline hover:text-black">
+            <Link href={profilePath(santeeUsername, `/messages/${channelId}?role=giver`)} className="underline hover:text-black">
               View their hints &amp; address
             </Link>
           </>

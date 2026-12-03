@@ -25,6 +25,7 @@ import {
 import { groupsApi, messagesApi, santaApi } from "@/lib/api"
 import { formatBudget } from "@/lib/budget"
 import type { GroupListItem, InboxSummary, SantaRelationship, SanteeRelationship } from "@/types"
+import { profilePath } from "@/lib/utils"
 
 export interface DashboardUser {
   first_name: string
@@ -109,7 +110,7 @@ function GifteeReveal({ santee }: { santee: SanteeRelationship }) {
         <p className="font-medium truncate">{name}</p>
         {santee.budget && <p className="text-xs text-red-800">Spend up to {formatBudget(santee.budget)}</p>}
       </div>
-      <Link href={`/users/${santee.santee.username}`} className="text-xs font-medium text-red-800 underline flex-shrink-0">
+      <Link href={profilePath(santee.santee.username, "/")} className="text-xs font-medium text-red-800 underline flex-shrink-0">
         Hints &amp; address
       </Link>
     </div>

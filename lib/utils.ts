@@ -27,5 +27,20 @@ export function nextPathFromLocation(): string | null {
   return safeNextPath(new URLSearchParams(window.location.search).get("next"))
 }
 
+// A giftee's profile, with where the visitor came from so its back link can return there
+export function profilePath(username: string, from: string): string {
+  return `/users/${encodeURIComponent(username)}?from=${encodeURIComponent(from)}`
+}
+
+// The profile page's back link for ?from=. Only same-site pages we link from; anything else falls
+// back to Messages.
+export function profileBackLink(from: string | null | undefined): { href: string; label: string } {
+  const path = safeNextPath(from)
+  if (path === "/") return { href: "/", label: "Back to home" }
+  if (path && /^\/groups\/\d+$/.test(path)) return { href: path, label: "Back to group" }
+  if (path && /^\/messages\/[A-Za-z0-9_-]+(\?role=giver)?$/.test(path)) return { href: path, label: "Back to conversation" }
+  return { href: "/messages", label: "Back to Messages" }
+}
+
 // sessionStorage key carrying ?next= across the Google OAuth round trip
 export const AUTH_NEXT_KEY = "auth_next"
