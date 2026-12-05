@@ -3,7 +3,7 @@
 import type React from "react"
 import { useEffect, useState } from "react"
 import Link from "next/link"
-import { format } from "date-fns"
+import { drawAge } from "@/lib/draw"
 import { Card } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
@@ -156,10 +156,7 @@ function ExchangeCard({ exchange, inbox }: { exchange: Exchange; inbox: InboxSum
 
       <div>
         {state === "drawn" && (
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-green-100 px-2.5 py-1 text-xs font-medium text-green-800">
-            <Shuffle className="h-3.5 w-3.5" />
-            Names drawn{group.pairs_drawn_at && ` · ${format(new Date(group.pairs_drawn_at), "MMM d")}`}
-          </span>
+          <DrawnBadge drawnAt={group.pairs_drawn_at} groupId={group.id} isAdmin={group.is_admin} />
         )}
         {state === "drawing" && (
           <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-100 px-2.5 py-1 text-xs font-medium text-blue-800">
@@ -353,6 +350,33 @@ export default function HomeDashboard({ user }: { user: DashboardUser }) {
           </div>
         )}
       </section>
+    </div>
+  )
+}
+
+// "Names drawn · 3 days ago". A draw from a previous season turns amber, and admins get a nudge to
+// draw again, since last year's pairs would otherwise carry over into this year
+function DrawnBadge({ drawnAt, groupId, isAdmin }: { drawnAt?: string | null; groupId: number; isAdmin: boolean }) {
+  const age = drawAge(drawnAt)
+
+  return (
+    <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+      <span
+        title={age ? `Drawn on ${age.fullDate}` : undefined}
+        // The relative label depends on the viewer's clock, so the server's render can differ by a day
+        suppressHydrationWarning
+        className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium ${
+          age?.stale ? "bg-amber-100 text-amber-800" : "bg-green-100 text-green-800"
+        }`}
+      >
+        <Shuffle className="h-3.5 w-3.5" />
+        Names drawn{age && ` · ${age.ago}`}
+      </span>
+      {age?.stale && isAdmin && (
+        <Link href={`/groups/${groupId}`} className="text-xs font-medium text-amber-800 underline">
+          Draw again for this year
+        </Link>
+      )}
     </div>
   )
 }

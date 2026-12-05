@@ -30,6 +30,7 @@ import SecretSantaCard from "./secret-santa-card"
 import GroupMap from "./group-map"
 import BudgetFields from "@/components/budget-fields"
 import { groupsApi, santaApi } from "@/lib/api"
+import { drawAge } from "@/lib/draw"
 import { budgetInputValue, DEFAULT_BUDGET_CURRENCY, formatBudget, parseBudgetInput } from "@/lib/budget"
 import type {
   Budget,
@@ -67,8 +68,11 @@ export default function GroupDetail({ groupId, currentUserId }: { groupId: numbe
   const [budgetCurrency, setBudgetCurrency] = useState<BudgetCurrency>(DEFAULT_BUDGET_CURRENCY)
   // Shown inside the budget form, since the page's error card can be off-screen on mobile
   const [budgetError, setBudgetError] = useState("")
+  // When names were last drawn. The group detail endpoint doesn't return it, so it comes from the list
+  const [drawnAt, setDrawnAt] = useState<string | null>(null)
   const mounted = useRef(true)
 
+  const lastDraw = drawAge(drawnAt)
   const isAdmin = group?.members.find((m) => m.user_id === currentUserId)?.is_admin || false
 
   useEffect(() => {
@@ -97,6 +101,11 @@ export default function GroupDetail({ groupId, currentUserId }: { groupId: numbe
         setSantee(santees.find((s) => s.group_id === groupId) ?? null)
         setSanta(santas.find((s) => s.group_id === groupId) ?? null)
       })
+      .catch(() => {})
+    // Only used to nudge admins about an old draw, so a failure is ignored
+    groupsApi
+      .list()
+      .then((groups) => setDrawnAt(groups.find((g) => g.id === groupId)?.pairs_drawn_at ?? null))
       .catch(() => {})
   }, [groupId])
 
@@ -143,7 +152,10 @@ export default function GroupDetail({ groupId, currentUserId }: { groupId: numbe
 
   const handleDrawNames = async () => {
     if (!group) return
-    if (!confirm("Are you sure you want to draw names? This will assign Secret Santas to all members.")) return
+    const message = drawnAt
+      ? "Draw names again? Everyone gets a new person to buy for, replacing the current pairs."
+      : "Are you sure you want to draw names? This will assign Secret Santas to all members."
+    if (!confirm(message)) return
 
     setActionLoading("draw")
     setError("")
@@ -157,6 +169,7 @@ export default function GroupDetail({ groupId, currentUserId }: { groupId: numbe
       // Pairs are drawn asynchronously; we can only watch for them if we're in the draw ourselves
       if (!participating) {
         setDrawStatus({ state: "started" })
+        setDrawnAt(new Date().toISOString())
         return
       }
 
@@ -169,6 +182,7 @@ export default function GroupDetail({ groupId, currentUserId }: { groupId: numbe
           setSantee(found.santee)
           setSanta(found.santa ?? null)
           setDrawStatus({ state: "done", channelId: found.santee.channel_id })
+          setDrawnAt(new Date().toISOString())
           router.refresh()
           return
         }
@@ -453,13 +467,21 @@ export default function GroupDetail({ groupId, currentUserId }: { groupId: numbe
               Admin Actions
             </h3>
             <div className="space-y-3">
+              {lastDraw?.stale && (
+                <div className="flex gap-2 rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">
+                  <AlertCircle className="h-4 w-4 flex-shrink-0 mt-0.5" />
+                  <p suppressHydrationWarning title={`Drawn on ${lastDraw.fullDate}`}>
+                    Names were last drawn {lastDraw.ago}.
+                  </p>
+                </div>
+              )}
               <Button onClick={handleDrawNames} className="w-full gap-2" disabled={actionLoading === "draw"}>
                 {actionLoading === "draw" ? (
                   <Loader2 className="h-4 w-4 animate-spin" />
                 ) : (
                   <Shuffle className="h-4 w-4" />
                 )}
-                {drawStatus?.state === "drawing" ? "Drawing Names..." : "Draw Names"}
+                {drawStatus?.state === "drawing" ? "Drawing Names..." : drawnAt ? "Draw Names Again" : "Draw Names"}
               </Button>
               <Button
                 onClick={handleToggleReveal}
